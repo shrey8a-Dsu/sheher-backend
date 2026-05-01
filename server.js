@@ -8,8 +8,7 @@ app.use(express.json());
 app.use(cors());
 
 // ✅ PASTE YOUR CONNECTION STRING HERE — replace YourActualPassword
-const MONGO_URI = "mongodb+srv://rishririshri70_db_user:SheHer2026@cluster0.zyoxjuc.mongodb.net/sheher_db?retryWrites=true&w=majority&appName=Cluster0";
-mongoose.set('serverSelectionTimeoutMS', 30000);
+const MONGO_URI = process.env.MONGO_URI;
 mongoose.connect(MONGO_URI)
   .then(() => console.log("✅ Connected to MongoDB!"))
   .catch((err) => console.log("❌ MongoDB connection error:", err));
